@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+	<title>Professor's personal information</title>
+</head>
+
+
+<body>
+<div class="container">
+
+  <h2>Description of a diploma thesis subject</h2>
+  
+  <br> <br> <hr> <br> <br>
+  <div>
+		    <table class="table table-striped">
+		        <tr>
+		            <th>Title</th>
+		            <th>Description</th>
+		            <th>Supervisor</th>
+		        </tr>
+		        <tr th:each="stud : ${subject}">
+		            <td th:text="${stud.title}"></td>
+		            <td th:text="${stud.objective}"></td>
+		            <td th:text="${stud.professor.name}"></td>
+		        </tr>
+		    </table>
+	</div>
+	<br> <br> <hr> <br> <br>
+	<div>
+		<form  th:action="@{/student/subjectDetails}" th:object="${title}" method="post" >
+	          <h6> Title:</h6>
+	          <input type="text" id="title" name="title"/><br />
+	          <button type="submit" class="btn btn-primary btn-sm mb-3">Submit</button><br />
+	      </form>
+      </div>
+	<br> <hr>
+
+    <p>
+    	<a th:href="@{/student/studentMainMenu}" class="btn btn-primary btn-sm mb-3">Back</a>
+    
+    </p>
+</div>
+  
+  
+</body>
+</html>

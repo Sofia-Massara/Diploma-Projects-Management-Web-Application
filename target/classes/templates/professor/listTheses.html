@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+	<title>Professor's list of Theses</title>
+</head>
+
+
+<body>
+<div class="container">
+
+  <h2>Thesis List</h2>
+  
+  <br> <br> <hr> <br> <br>
+
+  <div>
+		<table class="table table-striped">
+			<tr>
+				<th>Title</th>
+				<th>Total grade</th>
+				<th>Implementation grade</th>
+				<th>Report grade</th>
+				<th>Presentation grade</th>
+			</tr>
+			<tr th:each="count : ${listOfThesis}">
+				<td th:text="${count.title}"></td>
+				<td th:text="${count.totalGrade}"></td>
+				<td th:text="${count.implGrade}"></td>
+				<td th:text="${count.repGrade}"></td>
+				<td th:text="${count.presGrade}"></td>
+			</tr>
+		</table>
+	</div>
+	<br> <hr> <br>
+      
+      <div>
+		<form  th:action="@{/professor/listTheses}" method="post" >
+			  <h6> Title:</h6>
+	          <input type="text" id="title" name="title"/><br />
+			  <h6> Implementation grade:</h6>
+	          <input type="number" step="any" id="implGrade" name="implGrade"/><br />
+			  <h6> Report grade:</h6>
+	          <input type="number" step="any" id="repGrade" name="repGrade"/><br />
+			  <h6> Presentation grade:</h6>
+	          <input type="number" step="any" id="presGrade" name="presGrade"/><br />
+	          <button type="submit" class="btn btn-primary btn-sm mb-3">Submit</button>
+	      </form>
+      </div>
+	<br>
+    <p>
+    	<a th:href="@{/professor/professorMainMenu}" class="btn btn-primary btn-sm mb-3">Back</a>
+    
+    </p>
+</div>
+  
+  
+</body>
+</html>

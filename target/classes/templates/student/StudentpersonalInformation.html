@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+
+	<title>Professor's personal information</title>
+</head>
+
+
+<body>
+<div class="container">
+
+  <h2>Personal Information</h2>
+  
+  <br> <br> <hr> <br> <br>
+  <div>
+		    <table class="table table-striped">
+		        <tr>
+		            <th>Full name</th>
+		            <th>Year of studies</th>
+		            <th>Current average grade</th>
+		            <th>Remaining courses for graduation</th>
+		        </tr>
+		        <tr th:each="stud : ${student}">
+		            <td th:text="${stud.name}"></td>
+		            <td th:text="${stud.yearStudies}"></td>
+		            <td th:text="${stud.avgGrade}"></td>
+		            <td th:text="${stud.remainingCourses}"></td>  
+		        </tr>
+		    </table>
+	</div>
+	<br> <br> <hr> <br> <br>
+	<br> <hr>
+
+
+	<div>
+		<form  th:action="@{/student/StudentpersonalInformation}" method="post" >
+			  <h6> Full Name:</h6>
+	          <input type="text" id="name" name="name"/><br />
+			  <h6> Year of studies:</h6>
+	          <input type="number" id="yearOfStudies" name="yearOfStudies"/><br />
+			  <h6> Current average grade:</h6>
+	          <input type="number" id="avgGrade" name="avgGrade"/><br />
+			  <h6> Remaining courses for graduation:</h6>
+	          <input type="number" id="remainingCourses" name="remainingCourses"/><br />
+	          <button type="submit" class="btn btn-primary btn-sm mb-3">Submit</button>
+	      </form>
+      </div>
+     <br>
+    <p>
+    	<a th:href="@{/student/studentMainMenu}" class="btn btn-primary btn-sm mb-3">Back</a>
+    
+    </p>
+</div>
+  
+  
+</body>
+</html>
